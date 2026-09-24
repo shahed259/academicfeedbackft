@@ -7,6 +7,8 @@ manages courses, teachers, batches, questions, forms, sheets and reports — wit
 
 ![Fahad's Tutorial](public/logo/logo-256.webp)
 
+> 📘 **বাংলায় ধাপে ধাপে সম্পূর্ণ Integration Guide:** [docs/SETUP_GUIDE_BN.md](docs/SETUP_GUIDE_BN.md)
+
 ---
 
 ## Contents
