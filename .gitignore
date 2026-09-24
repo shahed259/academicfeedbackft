@@ -1,0 +1,26 @@
+# dependencies
+node_modules
+
+# build output
+dist
+dist-ssr
+*.tsbuildinfo
+.netlify
+
+# local data (dev adapter) and env
+.data
+.env
+.env.*
+!.env.example
+
+# credentials — never commit
+*service-account*.json
+credentials*.json
+
+# logs / editors
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+coverage
