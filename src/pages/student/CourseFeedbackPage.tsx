@@ -50,23 +50,30 @@ export function CourseFeedbackPage({ courseId, errors }: { courseId: string; err
               aria-label={`${t.name} — ${course.course_name}`}
               className="rounded-2xl border bg-card p-5 shadow-soft sm:p-6"
             >
-              <header className="mb-5 flex items-center gap-3">
-                <TeacherAvatar name={t.name} photoUrl={t.photo_url} className="size-12" />
-                <div>
-                  <p className="text-base leading-tight font-bold">{t.name}</p>
-                  <p className="text-sm text-muted-foreground">{course.course_name}</p>
-                </div>
-              </header>
-              <QuestionList
-                questions={teacherQs}
-                answers={courseDraft?.teachers[t.teacher_id]}
-                onChange={(key, v) => setTeacherAnswer(courseId, t.teacher_id, key, v)}
-                errors={errors}
-                errorPrefix={`teacher.${t.teacher_id}`}
-              />
-            </article>
-          ))}
-        </section>
+             <header className="flex flex-col items-center justify-center gap-3 text-center">
+  <TeacherAvatar
+    name={t.name}
+    photoUrl={t.photo_url}
+    className="!size-20 md:!size-24"
+  />
+
+  <div className="text-center">
+    <p className="text-base leading-tight font-bold">{t.name}</p>
+    <p className="mt-1 text-sm text-muted-foreground">
+      {course.course_name}
+    </p>
+  </div>
+</header>
+              <QuestionList 
+                questions={teacherQs} 
+                answers={courseDraft?.teachers[t.teacher_id]} 
+                onChange={(key, v) => setTeacherAnswer(courseId, t.teacher_id, key, v)} 
+                errors={errors} 
+                errorPrefix={`teacher.${t.teacher_id}`} 
+              /> 
+            </article> 
+          ))} 
+        </section> 
       )}
 
       {comment && (
