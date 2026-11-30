@@ -1,11 +1,53 @@
-# Fahad's Tutorial — SSC Academic Course Feedback
+<div align="center">
 
-A mobile-first feedback platform for **SSC 2027 / SSC 2028** (and future batches).
-Students give structured course + teacher feedback in Bengali, responses are stored in
-**Google Sheets** through secure **Netlify Functions**, and a protected **Admin Dashboard**
-manages courses, teachers, batches, questions, forms, sheets and reports — without code changes.
+<img src="public/logo/logo-256.webp" alt="Fahad's Tutorial" width="120" />
 
-![Fahad's Tutorial](public/logo/logo-256.webp)
+# SSC Academic Course Feedback Platform
+
+**A mobile-first, Bengali-language feedback system built for [Fahad's Tutorial](https://ft.education)** —
+students rate courses and teachers, admins get live dashboards and exportable reports, and every
+response lands in Google Sheets.
+
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)
+![Netlify Functions](https://img.shields.io/badge/Netlify-Functions-00C7B7?logo=netlify&logoColor=white)
+![Google Sheets API](https://img.shields.io/badge/Google_Sheets-API_v4-34A853?logo=googlesheets&logoColor=white)
+![Vitest](https://img.shields.io/badge/tested_with-Vitest-6E9F18?logo=vitest&logoColor=white)
+
+</div>
+
+---
+
+## Overview
+
+Fahad's Tutorial runs SSC 2027 / SSC 2028 academic courses (and future batches). The platform replaces generic
+Google Forms with a purpose-built flow: students give structured feedback on each course **and each teacher assigned
+to their batch**, in Bengali, on their phones. Responses go to **Google Sheets** through server-side
+**Netlify Functions**. A protected **Admin Dashboard** manages courses, teachers, batches, questions, forms, sheets and
+reports, so nothing needs a code change.
+
+### Highlights
+
+| | |
+|---|---|
+| 📱 **Student experience** | Step-by-step mobile flow, accessible star ratings, conditional follow-up questions, autosave & resume, Bengali digit input |
+| 🛠️ **No-code admin** | Create a course + its feedback form + Google Sheet in one click; manage teachers, batches and questions from the UI |
+| 📊 **Analytics & reports** | Live dashboard charts; course / teacher / batch / custom reports exported to **PDF (correct Bengali shaping), Excel and CSV** |
+| 🔐 **Security by design** | scrypt-hashed admin password, HMAC-signed HttpOnly session cookies, CSRF header check, rate limiting, honeypot, Zod validation on every endpoint, strict security headers. All secrets are server-side only |
+| ⚡ **Lightweight backend** | Google APIs called with plain `fetch` + signed JWT (no `googleapis` package), so cold starts are fast |
+
+### Architecture
+
+```mermaid
+flowchart LR
+  S[Student · mobile browser] -->|React SPA| F[Netlify Functions /api/*]
+  A[Admin · dashboard] -->|session cookie| F
+  F -->|Service account JWT| G[(Google Sheets<br/>master + per-course)]
+  F --> D[Google Drive<br/>sheet creation]
+  F --> B[(Netlify Blobs<br/>teacher photos)]
+```
 
 > 📘 **বাংলায় ধাপে ধাপে সম্পূর্ণ Integration Guide:** [docs/SETUP_GUIDE_BN.md](docs/SETUP_GUIDE_BN.md)
 
@@ -298,3 +340,13 @@ All Google writes for one submission happen in a single `batchUpdate` call.
 - Creating spreadsheets needs a Shared Drive folder or OAuth user credentials (Google no longer gives service accounts personal storage).
 - PDF pages are rendered as images (this is what keeps Bengali text shaped correctly), so PDF text is not selectable.
 - Only one admin account (single username/password); use a shared password manager for a team.
+
+---
+
+## Author
+
+**Md. Shahed Ali** · CSE undergraduate, Southeast University · Social Media Manager & in-house developer at Fahad's Tutorial
+
+[![GitHub](https://img.shields.io/badge/GitHub-shahed259-181717?logo=github)](https://github.com/shahed259)
+
+Built for the Fahad's Tutorial academic team. Issues and suggestions are welcome.
